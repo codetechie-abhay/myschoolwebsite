@@ -1,173 +1,128 @@
-import React from "react";
-import { motion } from "framer-motion"; // Import motion
-import schoolImage from "../assets/school-image.jpg";
-import logo from "../assets/ubse.png"; 
-import EventTestimonials from "./EventTestimonial";
-import Footer from "./Footer";
-import HeroSection from "./HeroSection";
-import AboutSection from "./AboutSection";
-import ContactUs from "./ContactUs";
-import AdmissionForm from "./AdmissionForm";
+import React from 'react';
+import HeroSection from './HeroSection';
+import AboutSection from './AboutSection';
+import EventTestimonials from './EventTestimonial';
+import AdmissionForm from './AdmissionForm';
+import ContactUs from './ContactUs';
+import Footer from './Footer';
+import { ACADEMICS, FACILITIES, GOV_LINKS, PEOPLE } from '../data/schoolData';
 
-
-const HomePage = () => {
+const HomePage = ({ lang }) => {
   return (
     <div>
+      <HeroSection lang={lang} />
+      <AboutSection lang={lang} />
 
-      <HeroSection />
-      <AboutSection />
+      {/* Academics & Streams */}
+      <section id="academics" className="bg-white border-y border-slate-200 py-12 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+              {lang === 'hi' ? 'UBSE पाठ्यक्रम' : 'UBSE Curriculum'}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b3d6d] mt-1">
+              {lang === 'hi' ? 'शैक्षणिक वर्ग एवं सुविधाएं' : 'Academics & Campus Facilities'}
+            </h2>
+          </div>
 
-      
-      
-      {/* Experience Section */}
-      <section id="experiences" className="py-16 bg-gray-100">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold text-gray-800 mb-8">
-            What Our Teachers and Students Say
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {/* Principal Testimonial */}
-<motion.div
-  className="bg-white shadow-lg rounded-lg p-6"
-  initial={{ opacity: 0, y: 50 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, delay: 0.6 }}
->
-  <img
-    src="https://scontent.fbek1-3.fna.fbcdn.net/v/t39.30808-6/470686452_8868086259953266_2723640120674512366_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_ohc=dyevpWdFp9kQ7kNvgE8TNh0&_nc_zt=23&_nc_ht=scontent.fbek1-3.fna&_nc_gid=AAnLk2Ic3IpIVr9yMgpgUiO&oh=00_AYCmpZLiicI21VSMz1sb04OpjXwcIEjDCxmpD7q-ZG1fdA&oe=678109C4"
-    alt="Principal Deepak Rawat"
-    className="w-24 h-24 mx-auto rounded-full mb-4"
-  />
-  <h3 className="text-xl font-semibold mb-2">
-    <a href="https://www.facebook.com/teac.deepakrawat" className="text-teal-500 hover:text-teal-400 transition duration-300">
-      Principal Deepak Rawat
-    </a>
-  </h3>
-  <p className="text-teal-500 mb-4">Principal, PIC Liyakhal</p>
-  <p className="text-gray-600">
-    "At PIC Liyakhal, we are committed to fostering a holistic environment where both academic and personal growth are equally prioritized.
-    The support we provide to our students ensures they not only excel in their studies but also become responsible, well-rounded individuals ready
-    to take on the world."
-  </p>
-</motion.div>
-            {/* Teacher Testimonial */}
-            <motion.div
-              className="bg-white shadow-lg rounded-lg p-6"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <img
-                src="https://scontent.fbek1-5.fna.fbcdn.net/v/t1.6435-9/81320687_2324471507652799_8015109496386879488_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_ohc=568VjU0F6nQQ7kNvgGwQZOr&_nc_zt=23&_nc_ht=scontent.fbek1-5.fna&_nc_gid=AJfQtJouGgVE9ZcKc1Ob-vt&oh=00_AYDP61UjedKwtQNQLcORtQsSQnkYn2lMD7Ux8Yhl0Rh1Hw&oe=67A2A976" 
-                alt="Teacher"
-                className="w-24 h-24 mx-auto rounded-full mb-4"
-              />
-              <h3 className="text-xl font-semibold mb-2">Dr. Shailendar</h3>
-              <p className="text-teal-500 mb-4">Teacher, Mathematics</p>
-              <p className="text-gray-600">
-                "Teaching at PIC Liyakhal has been an incredibly rewarding
-                experience. The students are highly motivated, and the faculty
-                support system is amazing. It's an environment that encourages
-                growth and learning for both students and teachers."
-              </p>
-            </motion.div>
-            
+          <div className="grid md:grid-cols-3 gap-6 mb-10">
+            {ACADEMICS.map((a) => (
+              <div key={a.level} className="rounded-lg border border-slate-200 bg-slate-50 p-6 border-t-4 border-t-[#0b3d6d] hover:shadow-md transition">
+                <div className="text-3xl mb-2">{a.icon}</div>
+                <div className="text-xs font-bold uppercase tracking-wide text-amber-700">{a.level}</div>
+                <h3 className="text-lg font-bold text-slate-900 mt-0.5 mb-2">
+                  {lang === 'hi' ? a.titleHi : a.titleEn}
+                </h3>
+                <p className="text-sm text-slate-600">{a.desc}</p>
+              </div>
+            ))}
+          </div>
 
-            {/* Teacher Testimonial */}
-            <motion.div
-            className="bg-white shadow-lg rounded-lg p-6"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            >
-            <img
-                src="https://scontent.fbek1-4.fna.fbcdn.net/v/t39.30808-6/301840759_639823644228846_3540909817241218656_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=U5_IBB1KxG4Q7kNvgFIcdcj&_nc_zt=23&_nc_ht=scontent.fbek1-4.fna&_nc_gid=AqdfxmHhFf0gXjgI9F9fz_T&oh=00_AYAA7JUwx8Ya-hAm1U91ZjE7hWeHPFQehpCP3bfRZF-7RA&oe=67812C89"
-                alt="Suman Dhoundiyal"
-                className="w-24 h-24 mx-auto rounded-full mb-4"
-            />
-            <h3 className="text-xl font-semibold mb-2">
-                <a href="https://www.facebook.com/sumandhoundiyal.suman" className="text-teal-500 hover:text-teal-400 transition duration-300">
-                Suman Dhoundiyal
-                </a>
-            </h3>
-            <p className="text-teal-500 mb-4">Teacher of Sanskrit</p>
-            <p className="text-gray-600">
-                PIC Liyakhal has been a place where I not only received exceptional education but also developed lifelong friendships. The
-                faculty here truly cares about our personal and academic growth.
-            </p>
-            </motion.div>
-{/* Student Testimonial */}
-<motion.div
-  className="bg-white shadow-lg rounded-lg p-6"
-  initial={{ opacity: 0, y: 50 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, delay: 0.4 }}
->
-  <img
-    src="https://scontent.fbek1-2.fna.fbcdn.net/v/t39.30808-6/471324871_566243392866462_6552170908662357125_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=GMYh-fUrh3wQ7kNvgGukCz0&_nc_zt=23&_nc_ht=scontent.fbek1-2.fna&_nc_gid=A4O3EFO06aMk40QkavS0Ju6&oh=00_AYCMjSv2DddyUJGTDSCDPdVudgtdkPbFrCQ-qGGOShF3RQ&oe=67812F1A"
-    alt="Abhay Nautiyal"
-    className="w-24 h-24 mx-auto rounded-full mb-4"
-  />
-  <h3 className="text-xl font-semibold mb-2">
-    <a href="https://www.facebook.com/profile.php?id=100084424183668" className="text-teal-500 hover:text-teal-400 transition duration-300">
-      Abhay Nautiyal
-    </a>
-  </h3>
-  <p className="text-teal-500 mb-4">Student, Passed 12th in 2020 with 80%</p>
-  <p className="text-gray-600">
-    "PIC Liyakhal was a transformative experience for me. The teachers not only provided excellent academic support but also guided me
-    through personal growth. The school truly nurtures its students, preparing us for the challenges ahead."
-  </p>
-</motion.div>
-
-
-            
-
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {FACILITIES.map((f) => (
+              <div key={f.title} className="flex gap-3 p-4 rounded-md border border-slate-200 bg-white hover:border-[#0b3d6d]/40 transition">
+                <span className="text-2xl shrink-0">{f.icon}</span>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm">{f.title}</h4>
+                  <p className="text-xs text-slate-600 mt-0.5">{f.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-      <AdmissionForm/>
-        <EventTestimonials />
-      {/* Features Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-gray-800 text-center mb-8">
-            Why Choose Us?
+
+      {/* Faculty & Alumni Voices */}
+      <section id="faculty" className="max-w-7xl mx-auto px-4 py-12 scroll-mt-24">
+        <div className="text-center mb-8">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+            {lang === 'hi' ? 'हमारे मार्गदर्शक एवं पूर्व छात्र' : 'Faculty & Alumni'}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b3d6d] mt-1">
+            {lang === 'hi' ? 'शिक्षकों एवं छात्रों के विचार' : 'Voices of P.I.C. Liyakhal'}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-teal-500 text-white w-16 h-16 flex items-center justify-center mx-auto rounded-full mb-4">
-                🎓
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {PEOPLE.map((p) => (
+            <div key={p.name} className="bg-white rounded-lg border border-slate-200 shadow-sm p-5 flex flex-col">
+              <div className="flex items-center gap-3 mb-3">
+                <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${p.accent} text-white font-extrabold text-sm flex items-center justify-center shrink-0`}>
+                  {p.initials}
+                </div>
+                <div className="min-w-0">
+                  <div className="font-bold text-slate-900 text-sm truncate">
+                    {p.link ? (
+                      <a href={p.link} target="_blank" rel="noopener noreferrer" className="hover:text-[#0b3d6d] hover:underline">
+                        {p.name}
+                      </a>
+                    ) : (
+                      p.name
+                    )}
+                  </div>
+                  <div className="text-xs text-amber-700 font-medium leading-snug">{p.role}</div>
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-2">Academic Excellence</h3>
-              <p className="text-gray-600">
-                A robust curriculum and expert faculty to ensure student
-                success.
-              </p>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">“{p.quote}”</p>
             </div>
-            <div className="text-center">
-              <div className="bg-teal-500 text-white w-16 h-16 flex items-center justify-center mx-auto rounded-full mb-4">
-                🏫
-              </div>
-              <h3 className="text-xl font-bold mb-2">Modern Infrastructure</h3>
-              <p className="text-gray-600">
-                Fully-equipped labs, digital classrooms, and ample resources.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-teal-500 text-white w-16 h-16 flex items-center justify-center mx-auto rounded-full mb-4">
-                🌱
-              </div>
-              <h3 className="text-xl font-bold mb-2">Holistic Growth</h3>
-              <p className="text-gray-600">
-                Emphasis on academics, extracurriculars, and life skills.
-              </p>
-            </div>
+          ))}
+        </div>
+      </section>
+
+      <EventTestimonials lang={lang} />
+      <AdmissionForm lang={lang} />
+
+      {/* Important Uttarakhand Government & Education Links */}
+      <section id="links" className="bg-[#0b3d6d] text-white py-10 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h2 className="text-xl sm:text-2xl font-extrabold">
+              {lang === 'hi' ? 'महत्वपूर्ण सरकारी एवं शिक्षा लिंक' : 'Important Government & UBSE Links'}
+            </h2>
+            <span className="text-xs text-amber-300 font-medium">Official Portals (Open in New Tab)</span>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {GOV_LINKS.map((g) => (
+              <a
+                key={g.url}
+                href={g.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 p-4 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition"
+              >
+                <div>
+                  <div className="font-semibold text-sm text-white">{g.name}</div>
+                  <div className="text-xs text-amber-200">{g.tag}</div>
+                </div>
+                <span className="text-lg shrink-0">↗</span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
-      <ContactUs/>
-      <Footer />
+
+      <ContactUs lang={lang} />
+      <Footer lang={lang} />
     </div>
   );
 };

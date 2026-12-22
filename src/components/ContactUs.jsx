@@ -1,117 +1,117 @@
 import React, { useState } from 'react';
+import { SCHOOL_INFO } from '../data/schoolData';
 
-const ContactUs = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
-  };
+const ContactUs = ({ lang }) => {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [sent, setSent] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Sending email using SMTP.js
-    window.Email.send({
-      Host: 'smtp.gmail.com',
-      Username: 'sender@email_address.com', // Your email
-      Password: 'your-email-password', // Your email password
-      To: 'abhaynautiyal8791@gmail.com', // Recipient's email
-      From: formData.email,
-      Subject: `Message from ${formData.name}`,
-      Body: `
-        Name: ${formData.name}
-        Email: ${formData.email}
-        Message: ${formData.message}
-      `,
-    })
-      .then((message) => {
-        console.log(message);
-        setSubmitted(true); // Set to true to show thank you message
-      })
-      .catch((error) => {
-        console.error('Error sending email:', error);
-      });
+    setSent(true);
   };
 
+  const mailtoHref = `mailto:${SCHOOL_INFO.email}?subject=${encodeURIComponent(
+    `Website Enquiry from ${formData.name}`
+  )}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`;
+
   return (
-    <div className="container mx-auto p-6">
-      <div className="max-w-xl mx-auto bg-white shadow-lg rounded-lg p-8">
-        <h2 className="text-2xl font-bold text-center mb-6">Contact Us</h2>
-        {submitted ? (
-          <div className="text-center">
-            <h3 className="text-xl text-green-500">Thank you for reaching out! We'll get back to you soon.</h3>
+    <section id="contact" className="max-w-7xl mx-auto px-4 py-12 scroll-mt-24">
+      <div className="grid lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-5 bg-white rounded-lg border border-slate-200 shadow-sm p-6 space-y-4">
+          <h2 className="text-xl font-extrabold text-[#0b3d6d]">
+            {lang === 'hi' ? 'संपर्क सूत्र (Contact Office)' : 'Contact School Office'}
+          </h2>
+          <div className="text-sm text-slate-700 space-y-3">
+            <p>
+              <strong>📍 Address:</strong><br />
+              {SCHOOL_INFO.addressEn}
+            </p>
+            <p>
+              <strong>🕘 Office Hours:</strong><br />
+              Monday – Saturday: 9:00 AM – 2:30 PM (Closed on Govt. Holidays)
+            </p>
+            <p>
+              <strong>✉️ Email:</strong><br />
+              <a href={`mailto:${SCHOOL_INFO.email}`} className="text-[#0b3d6d] font-semibold hover:underline">
+                {SCHOOL_INFO.email}
+              </a>
+            </p>
+            <p>
+              <strong>🏫 Board Affiliation:</strong><br />
+              Uttarakhand Board of School Education (UBSE), Ramnagar
+            </p>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="name">
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
-                placeholder="Your Name"
-              />
-            </div>
+        </div>
 
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="email">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
-                placeholder="Your Email"
-              />
+        <div className="lg:col-span-7 bg-white rounded-lg border border-slate-200 shadow-sm p-6">
+          <h2 className="text-xl font-extrabold text-[#0b3d6d] mb-4">
+            {lang === 'hi' ? 'संदेश भेजें' : 'Send a Message'}
+          </h2>
+          {sent ? (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-md p-5 space-y-3">
+              <p className="text-sm font-semibold text-emerald-900">
+                Thank you, {formData.name}! Your message is ready to send via your email app.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <a href={mailtoHref} className="px-4 py-2 rounded bg-[#0b3d6d] text-white text-sm font-semibold hover:bg-[#07294b]">
+                  Open in Email App
+                </a>
+                <button
+                  type="button"
+                  onClick={() => { setSent(false); setFormData({ name: '', email: '', message: '' }); }}
+                  className="px-4 py-2 rounded border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100"
+                >
+                  Send Another
+                </button>
+              </div>
             </div>
-
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="message">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
-                placeholder="Your Message"
-                rows="5"
-              />
-            </div>
-
-            <div className="text-center">
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+                  <input
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0b3d6d]/30 focus:border-[#0b3d6d]"
+                    placeholder="Enter your name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0b3d6d]/30 focus:border-[#0b3d6d]"
+                    placeholder="your@email.com"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Message *</label>
+                <textarea
+                  rows="4"
+                  required
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0b3d6d]/30 focus:border-[#0b3d6d]"
+                  placeholder="Write your question regarding admissions, results, or documents..."
+                />
+              </div>
               <button
                 type="submit"
-                className="bg-teal-500 text-white px-6 py-2 rounded-lg hover:bg-teal-700 transition duration-300"
+                className="px-6 py-2.5 rounded-md bg-[#0b3d6d] hover:bg-[#07294b] text-white font-bold text-sm shadow transition"
               >
-                Submit
+                {lang === 'hi' ? 'संदेश तैयार करें' : 'Prepare Message'}
               </button>
-            </div>
-          </form>
-        )}
+            </form>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

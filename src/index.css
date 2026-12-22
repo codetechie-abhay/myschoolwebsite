@@ -2,66 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family:monospace;
+:root {
+  --gov-navy: #0b3d6d;
+  --gov-navy-dark: #07294b;
+  --gov-saffron: #d97706;
+  --gov-green: #15803d;
+  --gov-bg: #f4f6fa;
 }
 
-/* Body Styling */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f9fafb; /* Light gray background */
-  color: #111827; /* Dark text */
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--gov-bg);
+  color: #1e293b;
   line-height: 1.6;
 }
 
-/* Custom Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 8px;
+/* Official tricolor accent strip */
+.tricolor-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #ff9933 0% 33.33%, #ffffff 33.33% 66.66%, #138808 66.66% 100%);
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: #9ca3af; /* Gray */
-  border-radius: 4px;
+/* Smooth accessible ticker (replaces deprecated <marquee>) */
+.ticker-track {
+  display: inline-flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: gov-ticker 32s linear infinite;
+}
+.ticker-paused .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes gov-ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: #6b7280; /* Darker Gray */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
 }
 
-::-webkit-scrollbar-track {
-  background: #f3f4f6; /* Lighter Gray */
-}
-
-/* Links */
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-a:hover {
-  color: #2563eb; /* Blue on hover */
-}
-
-/* Buttons */
-button {
-  cursor: pointer;
-  outline: none;
-  transition: all 0.3s ease-in-out;
-}
-
-button:hover {
-  opacity: 0.9;
-}
-
-/* Custom Utility Classes (Optional) */
-.btn {
-  @apply bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 focus:ring focus:ring-indigo-300;
-}
-
-.card {
-  @apply bg-white shadow-md rounded-lg p-6;
+/* Print support for admission receipt */
+@media print {
+  header, footer, .no-print { display: none !important; }
 }
